@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurant Reservation</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="reservation">
+
+        <h1>Make a Reservation</h1>
+
+        <p class="subtitle">
+            We look forward to welcoming you.
+        </p>
+
+        <form action="/reserve" method="POST">
+
+            <div class="field">
+                <label>FULL NAME</label>
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Your full name"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="row">
+
+                <div class="field">
+                    <label>EMAIL</label>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Email address"
+                        maxlength="254"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>PHONE</label>
+                    <input
+                        type="tel"
+                        name="phone"
+                        placeholder="Phone number"
+                        maxlength="30"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="field">
+                    <label>DATE</label>
+                    <input
+                        type="date"
+                        name="date"
+                        id="date"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>TIME</label>
+                    <select name="time" required>
+                        <option value="">Select time</option>
+                        <option>12:00 PM</option>
+                        <option>1:00 PM</option>
+                        <option>2:00 PM</option>
+                        <option>6:00 PM</option>
+                        <option>7:00 PM</option>
+                        <option>8:00 PM</option>
+                        <option>9:00 PM</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="field">
+                <label>NUMBER OF GUESTS</label>
+
+                <select name="guests" required>
+                    <option value="">Select guests</option>
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="5">5 Guests</option>
+                    <option value="6">6 Guests</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>SPECIAL REQUESTS</label>
+
+                <textarea
+                    name="requests"
+                    placeholder="Any special requests?"
+                    maxlength="1000"
+                ></textarea>
+            </div>
+
+            <button type="submit">
+                CONFIRM RESERVATION
+            </button>
+
+        </form>
+
+        <div class="footer">
+            Thank you for choosing us.
+        </div>
+
+    </div>
+
+    <script>
+        const dateInput = document.getElementById("date");
+
+        const today = new Date();
+
+        dateInput.min = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+    </script>
+
+</body>
+</html>
